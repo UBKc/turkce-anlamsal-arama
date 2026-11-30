@@ -1,0 +1,115 @@
+{
+  "soru_turu": {
+    "ne / diğer": {
+      "n": 184,
+      "BM25": 0.5543478260869565,
+      "e5-small": 0.717391304347826,
+      "e5-small ince ayar": 0.6684782608695652,
+      "e5-base": 0.75,
+      "Hibrit (BM25 + e5-base)": 0.625,
+      "e5-base + yeniden sıralama": 0.8152173913043478
+    },
+    "hangi": {
+      "n": 110,
+      "BM25": 0.6090909090909091,
+      "e5-small": 0.6727272727272727,
+      "e5-small ince ayar": 0.6727272727272727,
+      "e5-base": 0.7090909090909091,
+      "Hibrit (BM25 + e5-base)": 0.6272727272727273,
+      "e5-base + yeniden sıralama": 0.8
+    },
+    "ne zaman / hangi yıl": {
+      "n": 82,
+      "BM25": 0.7073170731707317,
+      "e5-small": 0.8048780487804879,
+      "e5-small ince ayar": 0.8170731707317073,
+      "e5-base": 0.7682926829268293,
+      "Hibrit (BM25 + e5-base)": 0.7804878048780488,
+      "e5-base + yeniden sıralama": 0.8780487804878049
+    },
+    "kim": {
+      "n": 68,
+      "BM25": 0.5294117647058824,
+      "e5-small": 0.6617647058823529,
+      "e5-small ince ayar": 0.6470588235294118,
+      "e5-base": 0.7058823529411765,
+      "Hibrit (BM25 + e5-base)": 0.6323529411764706,
+      "e5-base + yeniden sıralama": 0.7941176470588235
+    },
+    "kaç / ne kadar": {
+      "n": 66,
+      "BM25": 0.5909090909090909,
+      "e5-small": 0.7424242424242424,
+      "e5-small ince ayar": 0.803030303030303,
+      "e5-base": 0.7878787878787878,
+      "Hibrit (BM25 + e5-base)": 0.7575757575757576,
+      "e5-base + yeniden sıralama": 0.9242424242424242
+    },
+    "neden / nasıl": {
+      "n": 27,
+      "BM25": 0.5925925925925926,
+      "e5-small": 0.7037037037037037,
+      "e5-small ince ayar": 0.7407407407407407,
+      "e5-base": 0.6666666666666666,
+      "Hibrit (BM25 + e5-base)": 0.6296296296296297,
+      "e5-base + yeniden sıralama": 0.8888888888888888
+    },
+    "nerede / nereye": {
+      "n": 18,
+      "BM25": 0.7777777777777778,
+      "e5-small": 0.7222222222222222,
+      "e5-small ince ayar": 0.7777777777777778,
+      "e5-base": 0.7777777777777778,
+      "Hibrit (BM25 + e5-base)": 0.8333333333333334,
+      "e5-base + yeniden sıralama": 1.0
+    }
+  },
+  "ortusme": {
+    "%0-30": {
+      "n": 200,
+      "BM25": 0.185,
+      "e5-small": 0.45,
+      "e5-small ince ayar": 0.495,
+      "e5-base": 0.505,
+      "Hibrit (BM25 + e5-base)": 0.275,
+      "e5-base + yeniden sıralama": 0.65
+    },
+    "%30-50": {
+      "n": 153,
+      "BM25": 0.6862745098039216,
+      "e5-small": 0.8169934640522876,
+      "e5-small ince ayar": 0.7777777777777778,
+      "e5-base": 0.7973856209150327,
+      "Hibrit (BM25 + e5-base)": 0.8300653594771242,
+      "e5-base + yeniden sıralama": 0.9019607843137255
+    },
+    "%50-70": {
+      "n": 151,
+      "BM25": 0.9205298013245033,
+      "e5-small": 0.9072847682119205,
+      "e5-small ince ayar": 0.8675496688741722,
+      "e5-base": 0.9205298013245033,
+      "Hibrit (BM25 + e5-base)": 0.9337748344370861,
+      "e5-base + yeniden sıralama": 0.9867549668874173
+    },
+    "%70-100": {
+      "n": 51,
+      "BM25": 1.0,
+      "e5-small": 0.9019607843137255,
+      "e5-small ince ayar": 0.9019607843137255,
+      "e5-base": 0.9607843137254902,
+      "Hibrit (BM25 + e5-base)": 0.9803921568627451,
+      "e5-base + yeniden sıralama": 0.9803921568627451
+    }
+  },
+  "ayrisma_r1": {
+    "ikisi_dogru": 304,
+    "sadece_bm25": 28,
+    "sadece_e5_base": 107,
+    "ikisi_yanlis": 116
+  },
+  "yeniden_siralama_r1": {
+    "duzeltti": 67,
+    "bozdu": 11
+  }
+}

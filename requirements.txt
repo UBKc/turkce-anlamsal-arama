@@ -1,0 +1,6 @@
+torch
+sentence-transformers
+rank-bm25
+transformers
+numpy
+matplotlib

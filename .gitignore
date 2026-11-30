@@ -1,0 +1,5 @@
+data/
+model/
+deneme/
+__pycache__/
+*.log
