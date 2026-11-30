@@ -52,7 +52,7 @@ Paragraf düzeyi bu veri için kolay kaldı (240 belge az). Asıl karşılaştı
 |---|---|---|---|---|---|
 | BM25 | 0,818 | 0,941 | 0,962 | 0,873 | 0,3 ms (işlemci) |
 | e5-small | 0,888 | 0,980 | 0,991 | 0,928 | 13 ms |
-| e5-small ince ayar (seed 0) | 0,860 | 0,971 | 0,984 | 0,908 | 13 ms |
+| e5-small ince ayar (seed 0) | 0,859 | 0,971 | 0,984 | 0,908 | 13 ms |
 | e5-small ince ayar (seed 1) | 0,858 | 0,975 | 0,989 | 0,909 | 12 ms |
 | e5-base | 0,908 | 0,987 | 0,991 | 0,943 | 14 ms |
 | Hibrit (BM25 + e5-base) | 0,905 | 0,975 | 0,980 | 0,936 | 14 ms |
@@ -90,7 +90,7 @@ Soru türüne göre R@1 (cümle düzeyi). Türleri soru kelimesine bakarak kabac
 - **Hibrit burada işe yaramadı.** Genelde BM25 ve vektör aramanın birleşimi önerilir. Ama bu veride BM25 e5'ten çok zayıf. Cümle düzeyinde birleşim, e5-base'in ilk sırada bulduğu 65 soruyu bozdu, sadece 27'sini düzeltti. Ayrı ayrı bakınca da, ilk sırada sadece BM25'in bulduğu 28 soru varken sadece e5-base'in bulduğu 107 soru var. Birleşim iki yöntem yakın güçteyken işe yarıyor; burada zayıf olan güçlüyü aşağı çekti.
 - **En büyük kazanç yeniden sıralamada.** Cümle düzeyinde R@1 0,741'den 0,841'e çıktı. 67 soruyu düzeltti, 11'ini bozdu. Bedeli süre: soru başına 18 ms'den 124 ms'ye çıktı. Paragraflar uzun olduğu için paragraf düzeyinde 400 ms'yi geçiyor.
 - **Yeniden sıralama, aday listesinde olmayanı bulamaz.** Hibritin ilk 20'sinde doğru cümle olma oranı 0,946, e5-base'inkinde 0,971. Bu yüzden e5-base adaylarıyla R@10 daha yüksek (0,960'a karşı 0,941).
-- **İnce ayar genel sonucu iyileştirmedi.** 635 soruyla iki farklı seed'de de e5-small biraz geriledi (cümle R@1 0,717 → 0,712 ve 0,705; paragrafta 0,888 → 0,860 ve 0,858). Cümle düzeyindeki fark küçük: seed 0'da 25 soruyu düzeltip 28'ini bozdu. Kelime örtüşmesi düşük sorularda biraz kazandırdı (0,450 → 0,495), diğerlerinde kaybettirdi. Benim tahminim: e5 zaten çok büyük soru-metin verisiyle eğitilmiş, 24 makalelik dar bir veri onu bu makalelere fazla uydurdu. Kayıp 0,43'ten 0,10'a indi, yani eğitim verisini iyi öğrendi ama bu teste taşınmadı.
+- **İnce ayar genel sonucu iyileştirmedi.** 635 soruyla iki farklı seed'de de e5-small biraz geriledi (cümle R@1 0,717 → 0,712 ve 0,705; paragrafta 0,888 → 0,859 ve 0,858). Cümle düzeyindeki fark küçük: seed 0'da 25 soruyu düzeltip 28'ini bozdu. Kelime örtüşmesi düşük sorularda biraz kazandırdı (0,450 → 0,495), diğerlerinde kaybettirdi. Benim tahminim: e5 zaten çok büyük soru-metin verisiyle eğitilmiş, 24 makalelik dar bir veri onu bu makalelere fazla uydurdu. Kayıp 0,43'ten 0,10'a indi, yani eğitim verisini iyi öğrendi ama bu teste taşınmadı.
 - **e5-base, e5-small'dan biraz iyi** (cümle R@1 0,717 → 0,741), sorgu süresi neredeyse aynı. Belge sayısı az olduğu için süreyi asıl soru vektörünü çıkarmak belirliyor.
 - **Test seti küçük.** 555 soruda 0,01'lik fark yaklaşık 5-6 soru demek. e5-small ile ince ayarlı hali arasındaki fark bu yüzden anlamlı değil; BM25 ile e5 arasındaki ve yeniden sıralamanın getirdiği fark ise çok daha büyük.
 
