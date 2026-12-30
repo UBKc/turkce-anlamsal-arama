@@ -61,7 +61,7 @@ Paragraf düzeyi bu veri için kolay kaldı (240 belge az). Asıl karşılaştı
 
 ![yöntemlerin karşılaştırması](sonuclar/karsilastirma.png)
 
-Bütün yöntemleri iki kez çalıştırdım (`sonuclar/` ve `sonuclar_s1/`). İnce ayar dışındaki bütün rakamlar iki çalıştırmada birebir aynı çıktı, sadece süreler 1-2 ms oynadı.
+Bütün yöntemleri iki kez çalıştırdım (`sonuclar/` ve `sonuclar_s1/`). İnce ayar dışındaki bütün rakamlar iki çalıştırmada birebir aynı çıktı, sadece süreler oynadı (yeniden sıralamada 4-14 ms, diğerlerinde en çok 1 ms civarı).
 
 Cümle düzeyinde, kelime örtüşmesine göre R@1 (sorudaki kelimelerin yüzde kaçı doğru cümlede birebir geçiyor):
 
@@ -116,6 +116,7 @@ Soru türüne göre R@1 (cümle düzeyi). Türleri soru kelimesine bakarak kabac
 ## Çalıştırma
 
 ```
+pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 python veri_indir.py
 python ince_ayar.py
@@ -127,8 +128,10 @@ python arama.py --duzey cumle --ince_ayar model/e5_small_ince_ayar_s1 --sonuc so
 python analiz.py
 ```
 
+İlk satır PyTorch'un ekran kartı (CUDA) sürümünü kuruyor; Windows'ta sadece `requirements.txt` ile kurulunca işlemci sürümü geliyor. `arama.py` ve `ince_ayar.py` ekran kartı olmadan çalışmıyor.
+
 Modeller ilk çalıştırmada Hugging Face'ten iniyor (e5-small yaklaşık 470 MB, e5-base 1,1 GB, bge-reranker-v2-m3 2,2 GB). Yeniden sıralama modeli FP16'da 4 GB'lık kartta sorunsuz çalıştı. İnce ayarlı modeller `model/` klasörüne kaydediliyor (her biri yaklaşık 470 MB, GitHub'a koymadım).
 
 ## Lisans
 
-Kod MIT. XQuAD CC BY-SA 4.0; veriyi bu repoya koymadım, `veri_indir.py` ile indiriliyor. multilingual-e5 modelleri MIT, bge-reranker-v2-m3 Apache-2.0 lisanslı.
+Kod MIT. XQuAD CC BY-SA 4.0; veriyi bu repoya koymadım, `veri_indir.py` ile indiriliyor. Sadece `sonuclar/ornekler.txt`'deki örnek soru, cevap ve cümleler XQuAD'dan alıntı, onlar da CC BY-SA 4.0. multilingual-e5 modelleri MIT, bge-reranker-v2-m3 Apache-2.0 lisanslı.
