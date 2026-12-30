@@ -25,6 +25,8 @@ class Yogun:
     def __init__(self, ad, metinler):
         self.model = SentenceTransformer(ad, device="cuda")
         self.model.half()
+        # ince ayarli model 256 ile kaydedilmis, uzun paragraflarin sonu kesiliyordu
+        self.model.max_seq_length = 512
         # e5 modelleri query: / passage: on ekiyle egitilmis, eklemeyince sonuc bozuluyor
         self.belge = self.model.encode(["passage: " + m for m in metinler], batch_size=32,
                                        normalize_embeddings=True, convert_to_numpy=True)
